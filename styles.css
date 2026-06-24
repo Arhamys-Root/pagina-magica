@@ -1,0 +1,377 @@
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #4b2c75 0%,
+            #241438 45%,
+            #110a1b 100%
+        );
+}
+
+
+/* ========================================
+   TARJETA PRINCIPAL
+======================================== */
+
+.card {
+    width: min(100%, 620px);
+    padding: 26px;
+
+    text-align: center;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    animation: cardEntrance 0.6s ease;
+}
+
+
+/* ========================================
+   IMÁGENES
+======================================== */
+
+.scene-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 0 24px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ========================================
+   TÍTULOS Y TEXTOS
+======================================== */
+
+h1 {
+    margin: 0 0 14px;
+
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.15;
+}
+
+.description {
+    max-width: 520px;
+    margin: 0 auto 26px;
+
+    font-size: 1.05rem;
+    line-height: 1.65;
+
+    color: #eee5ff;
+}
+
+
+/* ========================================
+   FORMULARIO
+======================================== */
+
+.magic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 100%;
+
+    text-align: left;
+}
+
+.magic-form label {
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   CAMPO DE TEXTO
+======================================== */
+
+.answer {
+    width: 100%;
+    padding: 15px 16px;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    color: #21132f;
+    background-color: #ffffff;
+
+    border: 2px solid transparent;
+    border-radius: 11px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.answer::placeholder {
+    color: #81768b;
+}
+
+.answer:hover {
+    border-color: rgba(213, 177, 255, 0.75);
+}
+
+.answer:focus {
+    border-color: #d1a7ff;
+
+    box-shadow:
+        0 0 0 4px rgba(209, 167, 255, 0.2);
+
+    transform: translateY(-1px);
+}
+
+.answer.invalid {
+    border-color: #ff7070;
+
+    box-shadow:
+        0 0 0 4px rgba(255, 112, 112, 0.17);
+}
+
+.answer:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   BOTÓN HAZ MAGIA
+======================================== */
+
+button,
+.restart-button {
+    display: block;
+
+    width: 100%;
+    padding: 15px 18px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    color: #251333;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4deff,
+            #cfa3ff
+        );
+
+    border: none;
+    border-radius: 11px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+button:hover,
+.restart-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.32);
+
+    filter: brightness(1.08);
+}
+
+button:active,
+.restart-button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+.restart-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ========================================
+   MENSAJES DEL FORMULARIO
+======================================== */
+
+.message {
+    min-height: 24px;
+    margin: 2px 0 0;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+
+    transition: color 0.2s ease;
+}
+
+.message.error {
+    color: #ffb1b1;
+}
+
+.message.success {
+    color: #b9ffd0;
+}
+
+
+/* ========================================
+   PÁGINA FINAL
+======================================== */
+
+.final-symbol {
+    margin-bottom: 16px;
+
+    font-size: 5rem;
+    line-height: 1;
+
+    animation: magicPulse 1.8s ease-in-out infinite;
+}
+
+.restart-button {
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes magicPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* ========================================
+   DISEÑO PARA MÓVILES
+======================================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .card {
+        width: 100%;
+        margin-top: 18px;
+        padding: 18px;
+
+        border-radius: 17px;
+    }
+
+    .scene-image {
+        width: 100%;
+        height: auto;
+
+        margin-bottom: 20px;
+
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    .description {
+        margin-bottom: 21px;
+
+        font-size: 1rem;
+    }
+
+    .answer,
+    button,
+    .restart-button {
+        padding: 14px;
+    }
+}
+
+
+/* ========================================
+   REDUCIR ANIMACIONES SI EL USUARIO
+   LO TIENE CONFIGURADO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

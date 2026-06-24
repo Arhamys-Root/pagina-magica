@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Segunda pista</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="card">
+        <img
+            src="images/pagina2.jpg"
+            alt="Imagen de la segunda pista"
+            class="scene-image"
+        >
+
+        <h1>Despues creció un poquito y le gustaron otro tipo de dulces como el vinito afrutado</h1>
+
+        <p class="description">
+            Encuentra tu palabra clave para continuar.
+        </p>
+
+        <form
+            class="magic-form"
+            data-keywords="contentilla"
+            data-next="pagina3.html"
+            novalidate
+        >
+            <label for="answer">
+                Escribe tu respuesta:
+            </label>
+
+            <input
+                type="text"
+                id="answer"
+                class="answer"
+                placeholder="Palabras clave"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                Haz magia
+            </button>
+
+            <p class="form-message message" aria-live="polite"></p>
+        </form>
+    </main>
+</body>
+</html>
